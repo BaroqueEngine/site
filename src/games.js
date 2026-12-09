@@ -12,4 +12,10 @@ export const games = [
     subtitle: "灰の町編",
     line: "世界が痩せても、腹は減る。",
   },
+  {
+    id: "lost003",
+    title: "LOST CHRONICLES",
+    subtitle: "封鎖区域編",
+    line: "この町からは、出られない。",
+  },
 ];
