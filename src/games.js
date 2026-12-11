@@ -18,4 +18,10 @@ export const games = [
     subtitle: "封鎖区域編",
     line: "この町からは、出られない。",
   },
+  {
+    id: "lost004",
+    title: "LOST CHRONICLES",
+    subtitle: "遠い灯り編",
+    line: "ずっと遠くに、灯りがひとつ見える。",
+  },
 ];
