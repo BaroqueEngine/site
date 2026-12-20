@@ -28,6 +28,6 @@ export const games = [
     id: "lost005",
     title: "LOST CHRONICLES",
     subtitle: "とある女性の一日",
-    line: "なんでもない日が、今日も過ぎていく。",
+    line: "その日、遠くで低い音がした。",
   },
 ];
