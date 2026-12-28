@@ -17,12 +17,12 @@ https://baroqueengine.net/ のサイト本体です。`games.txt` に並んだ�
 
 5. このリポジトリの次の3か所に1件ずつ足し、`main` に push する。
    - `games.txt`：リポジトリ名
-   - `src/games.js`：副題と一言
+   - `src/games.js`：副題
    - `index.html`：`<noscript>` の中のリンク
 
 必ず 4 → 5 の順に行う。`release` ブランチがないまま `games.txt` に足すと、サイト全体のデプロイが失敗する。
 
-副題と一言は、push する前に決めておく。
+副題は、push する前に決めておく。
 
 ## 公開済みのゲームを更新する
 

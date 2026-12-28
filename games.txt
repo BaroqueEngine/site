@@ -5,4 +5,5 @@ lost002
 lost003
 lost004
 lost005
+lost006
 notes
