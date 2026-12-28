@@ -4,52 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- src/style.css の --bg と同じ色（CSS 変数は使えないので直接書く） -->
-  <meta name="theme-color" content="#101315">
+  <meta name="theme-color" content="#0d0d0c">
   <title>BAROQUE ENGINE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-  <header class="bar">
-    <nav class="workspaces" aria-label="workspaces">
-      <span class="ws is-active">1</span>
-      <span class="ws">2</span>
-      <span class="ws">3</span>
-    </nav>
-    <time class="clock" id="clock"></time>
-    <span class="host">baroqueengine.net</span>
-  </header>
+  <h1>BAROQUE ENGINE</h1>
 
-  <main class="desktop">
-    <!-- エディタ風の README -->
-    <section class="win win-editor is-focused" aria-labelledby="editor-title">
-      <div class="win-title" id="editor-title">nvim README.md</div>
-      <div class="editor">
-        <ol class="lines" id="readme"></ol>
-        <div class="statusline">
-          <span class="mode">NORMAL</span>
-          <span>~/README.md</span>
-          <span class="statusline-rule"></span>
-          <span>utf-8</span>
-          <span>markdown</span>
-        </div>
-      </div>
+  <main>
+    <a class="box notes" href="notes/">
+      <h2 class="label">技術メモ</h2>
+      グラフィックスとアルゴリズムの技術メモ
+    </a>
+
+    <section class="box">
+      <h2 class="label">LOST CHRONICLES</h2>
+      <ul class="games" id="games"></ul>
+      <noscript>
+        <ul>
+          <li><a href="lost001/">LOST CHRONICLES - 灰の底編</a></li>
+          <li><a href="lost002/">LOST CHRONICLES - 灰の町編</a></li>
+          <li><a href="lost003/">LOST CHRONICLES - 封鎖区域編</a></li>
+          <li><a href="lost004/">LOST CHRONICLES - 遠い灯り編</a></li>
+          <li><a href="lost005/">LOST CHRONICLES - とある女性の一日</a></li>
+          <li><a href="lost006/">LOST CHRONICLES - 夜のゲームセンター</a></li>
+        </ul>
+      </noscript>
     </section>
   </main>
-
-  <noscript>
-    <ul class="fallback">
-      <li><a href="lost001/">LOST CHRONICLES - 灰の底編</a></li>
-      <li><a href="lost002/">LOST CHRONICLES - 灰の町編</a></li>
-      <li><a href="lost003/">LOST CHRONICLES - 封鎖区域編</a></li>
-      <li><a href="lost004/">LOST CHRONICLES - 遠い灯り編</a></li>
-      <li><a href="lost005/">LOST CHRONICLES - とある女性の一日</a></li>
-      <li><a href="lost006/">LOST CHRONICLES - 夜のゲームセンター</a></li>
-      <li><a href="notes/">notes - グラフィックスとアルゴリズムの技術メモ</a></li>
-    </ul>
-  </noscript>
 
   <script type="module" src="/src/main.js"></script>
 </body>

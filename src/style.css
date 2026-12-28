@@ -1,236 +1,153 @@
-/* 配色は Omarchy の Solitude テーマ（colors.toml）に合わせている。ダークモード固定。
-   サイトの色はすべてこの :root で決める。配色を変えるときはここの値と index.html の theme-color を書き換える。
-   /notes/（BaroqueEngine/notes の src/styles/solitude.css）も同じ配色なので、合わせて変える */
+/* 配色は Omarchy の ASCII テーマ（bjarneo/omarchy-ascii-theme の colors.toml）に合わせている */
 :root {
   color-scheme: dark;
-  --bg: #101315;
-  --bg-dark: #0c0e10;
-  --bg-darker: #080a0b;
-  --fg: #cacccc;
-  --fg-dim: #4b4e55;
-  --fg-soft: #a5aeb4;
-  --accent: #798186;
-  --selection: #343d41;
-  --muted: #4b4e55;
-  --border: #343d41;
-  --border-active: #a8adb0;
-  --highlight: #d9dbdc;
-  --warm: #c9c2b4;
-  --alert: #de6145;
-
-  /* 壁紙のグラデーション */
-  --wallpaper-top: #15191b;
-  --wallpaper-glow: #2a3134;
-  --wallpaper-glow-dim: #1b2023;
-
-  /* 壁紙が少し透ける上部バーとウィンドウの背景 */
-  --bar-bg: color-mix(in srgb, var(--bg-darker) 85%, transparent);
-  --win-bg: color-mix(in srgb, var(--bg) 94%, transparent);
-
-  --gap: 10px;
-  --font: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* index.html の theme-color と合わせる */
+  --bg: #0d0d0c;
+  --fg: #cfccc4;
+  --accent: #f0a640;
+  --red: #d0786a;
+  --yellow: #dea966;
+  --green: #a3b07e;
+  --cyan: #8fb3a8;
+  --blue: #8ea3b8;
+  --magenta: #b493a6;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html,
 body {
-  height: 100%;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-darker);
-  /* 壁紙: くすんだ光と細かいノイズ */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .8 0 0 0 0 .8 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 78% 18%, var(--wallpaper-glow) 0%, transparent 55%),
-    radial-gradient(ellipse at 12% 90%, var(--wallpaper-glow-dim) 0%, transparent 50%),
-    linear-gradient(160deg, var(--wallpaper-top), var(--bg-darker));
-  background-attachment: fixed;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2.5vw, 32px) 40px;
+  background: var(--bg);
   color: var(--fg);
-  font-family: var(--font);
-  font-size: 13px;
-  line-height: 1.6;
+  font: 15px/1.6 "JetBrains Mono", "IBM Plex Sans JP", monospace;
 }
 
-a {
-  color: inherit;
+/* 枠線の途中に題が入る箱。--color が題の色、--line が枠の色 */
+.box {
+  --line: color-mix(in srgb, var(--color) 60%, var(--bg));
+  position: relative;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--color);
+  text-decoration: none;
 }
 
-/* 上部バー */
-.bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  height: 30px;
-  padding: 0 14px;
-  background: var(--bar-bg);
-  color: var(--fg-soft);
-  font-size: 12px;
-}
-
-.workspaces {
-  display: flex;
-  gap: 10px;
-}
-
-.ws {
-  color: var(--muted);
-}
-
-.ws.is-active {
-  color: var(--highlight);
-}
-
-.host {
-  justify-self: end;
-  color: var(--muted);
-}
-
-/* ウィンドウ */
-.desktop {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  padding: var(--gap);
-}
-
-.win {
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  background: var(--win-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  transition: border-color 0.15s;
-}
-
-.win:hover,
-.win.is-focused {
-  border-color: var(--border-active);
-}
-
-.desktop:hover .win.is-focused:not(:hover) {
-  border-color: var(--border);
-}
-
-.win-title {
-  padding: 4px 12px;
-  border-bottom: 1px solid var(--bg-dark);
-  background: var(--bg-dark);
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.md-dim {
-  color: var(--fg-dim);
-}
-
-/* エディタ */
-.editor {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.lines {
-  flex: 1;
+.label {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 18px;
   margin: 0;
-  padding: 10px 0;
-  overflow: auto;
+  padding: 0 10px;
+  /* 上の枠線を題のところだけ隠し、両端に短い縦線を立てる */
+  white-space: nowrap;
+  background: linear-gradient(var(--bg), var(--bg)) center / calc(100% - 2px) 100% no-repeat;
+  color: var(--color);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 24px;
+  text-decoration: none;
+  transform: translateY(-50%);
+}
+
+.label::before,
+.label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 9px;
+  background: var(--line);
+}
+
+.label::before {
+  left: 0;
+}
+
+.label::after {
+  right: 0;
+}
+
+/* 選んでいる箱は、枠が明るくなり題が反転する */
+a.box:hover,
+a.box:focus-visible {
+  border-color: var(--color);
+  outline: 1px solid var(--color);
+}
+
+a.box:hover .label,
+a.box:focus-visible .label {
+  background: var(--color);
+  color: var(--bg);
+  outline: none;
+}
+
+h1 {
+  margin: 0;
+  padding: 24px 0 36px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* 技術メモと LOST CHRONICLES の箱を縦に並べる */
+main {
+  display: grid;
+  gap: 34px;
+}
+
+/* 外枠は、中のゲームの枠より目立たない灰色にする */
+main > .box {
+  --color: var(--accent);
+  --line: #34332f;
+  padding: 32px 16px 16px;
+}
+
+main > .notes {
+  padding: 26px 28px 24px;
+  color: var(--fg);
+}
+
+/* ゲームの一覧 */
+.games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 16px;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  counter-reset: line;
 }
 
-.lines li {
-  display: flex;
-  padding-right: 12px;
-  counter-increment: line;
-  white-space: pre-wrap;
+.games li:nth-child(6n + 1) { --color: var(--red); }
+.games li:nth-child(6n + 2) { --color: var(--blue); }
+.games li:nth-child(6n + 3) { --color: var(--yellow); }
+.games li:nth-child(6n + 4) { --color: var(--green); }
+.games li:nth-child(6n + 5) { --color: var(--magenta); }
+.games li:nth-child(6n + 6) { --color: var(--cyan); }
+
+.games .box {
+  padding: 20px 12px 12px;
 }
 
-.lines li::before {
-  content: counter(line);
-  flex: 0 0 4ch;
-  margin-right: 2ch;
-  color: var(--fg-dim);
-  text-align: right;
+.games img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.lines li.is-cursor {
-  background: var(--bg-dark);
-}
-
-.lines li.is-cursor::before {
-  color: var(--highlight);
-}
-
-.md-h {
-  color: var(--highlight);
-  font-weight: 600;
-}
-
-.md-link {
-  color: var(--warm);
-  text-decoration: underline;
-  text-decoration-color: var(--muted);
-  text-underline-offset: 3px;
-}
-
-.md-link:hover {
-  color: var(--highlight);
-  text-decoration-color: var(--highlight);
-}
-
-.statusline {
-  display: flex;
-  gap: 2ch;
-  align-items: center;
-  padding-right: 12px;
-  background: var(--bg-dark);
-  color: var(--fg-soft);
-  font-size: 11px;
-}
-
-.statusline .mode {
-  padding: 1px 10px;
-  background: var(--accent);
-  color: var(--bg-darker);
-  font-weight: 600;
-}
-
-.statusline-rule {
-  flex: 1;
-}
-
-.fallback {
-  padding: 16px;
-}
-
-/* 狭い画面ではページごとスクロールする */
-@media (max-width: 760px) {
-  .desktop {
-    flex: none;
+@media (max-width: 1100px) {
+  .games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  html,
-  body {
-    height: auto;
-  }
-
-  .lines {
-    overflow: visible;
-  }
-
-  .host {
-    display: none;
+@media (max-width: 700px) {
+  .games {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

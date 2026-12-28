@@ -15,9 +15,10 @@ https://baroqueengine.net/ のサイト本体です。`games.txt` に並んだ�
    git push origin main:release
    ```
 
-5. このリポジトリの次の3か所に1件ずつ足し、`main` に push する。
+5. このリポジトリの次の4か所に1件ずつ足し、`main` に push する。
    - `games.txt`：リポジトリ名
    - `src/games.js`：副題
+   - `public/shots/<リポジトリ名>.webp`：一覧に出すゲーム画面（880×495）
    - `index.html`：`<noscript>` の中のリンク
 
 必ず 4 → 5 の順に行う。`release` ブランチがないまま `games.txt` に足すと、サイト全体のデプロイが失敗する。
